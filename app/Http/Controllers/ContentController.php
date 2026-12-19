@@ -64,7 +64,7 @@ class ContentController extends Controller
         unset($data['website']);
 
         $inquiry = Inquiry::create($data + ['type' => 'contact', 'user_id' => auth()->id()]);
-        Notifier::admin('New enquiry: '.($data['subject'] ?: 'Website contact form'), 'emails.inquiry-admin', ['inquiry' => $inquiry], $inquiry->email);
+        Notifier::admin('New enquiry: '.($data['subject'] ?? null ?: 'Website contact form'), 'emails.inquiry-admin', ['inquiry' => $inquiry], $inquiry->email);
         Notifier::send($inquiry->email, 'We received your message', 'emails.inquiry-customer', ['inquiry' => $inquiry]);
 
         return back()->with('success', 'Thank you. Your message has been sent and a copy emailed to you. We will respond shortly.');

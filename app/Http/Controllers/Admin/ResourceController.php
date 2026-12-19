@@ -214,7 +214,7 @@ class ResourceController extends Controller
         }
         $from = $cfg['slug_from'] ?? 'title';
         $from = isset($data[$from]) ? $from : (isset($data['name']) ? 'name' : 'title');
-        $base = Str::slug($data['slug'] ?: ($data[$from] ?? Str::random(6)));
+        $base = Str::slug(($data['slug'] ?? null) ?: ($data[$from] ?? Str::random(6)));
         $slug = $base;
         $i = 2;
         $model = $cfg['model'];

@@ -89,7 +89,7 @@ class AccountController extends Controller
         $ticket = Ticket::create([
             'reference' => 'TKT-'.now()->format('ymd').'-'.strtoupper(Str::random(4)),
             'user_id' => $request->user()->id,
-            'subject' => $data['subject'] . ($data['order_reference'] ? ' ['.$data['order_reference'].']' : ''),
+            'subject' => $data['subject'].(! empty($data['order_reference']) ? ' ['.$data['order_reference'].']' : ''),
             'category' => $data['category'],
             'priority' => $data['priority'],
         ]);
