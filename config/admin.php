@@ -112,7 +112,7 @@ return [
             'fields' => array_merge([
                 $f('name', 'Product name', 'text', ['required' => true]),
                 $f('slug', 'Slug', 'text'),
-                $f('product_category_id', 'Category', 'relation', ['model' => ProductCategory::class, 'label' => 'name']),
+                $f('product_category_id', 'Category', 'relation', ['model' => ProductCategory::class, 'column' => 'name']),
                 $f('sku', 'SKU', 'text'), $f('brand', 'Brand', 'text'),
                 $f('condition', 'Condition', 'select', ['options' => ['New' => 'New', 'Refurbished' => 'Refurbished', 'Licence' => 'Licence', 'Used' => 'Used']]),
                 $f('price', 'Price (leave blank for "Request price")', 'decimal'),
@@ -139,7 +139,7 @@ return [
             'columns' => [['image_url', 'Image', 'image'], ['title', 'Title'], ['category.name', 'Category'], ['published_at', 'Published', 'date'], ['views', 'Views'], ['is_featured', 'Hero', 'bool'], ['is_published', 'Live', 'bool']],
             'fields' => array_merge([
                 $f('title', 'Title', 'text', ['required' => true]), $f('slug', 'Slug', 'text'),
-                $f('news_category_id', 'Category', 'relation', ['model' => NewsCategory::class, 'label' => 'name']),
+                $f('news_category_id', 'Category', 'relation', ['model' => NewsCategory::class, 'column' => 'name']),
                 $f('excerpt', 'Excerpt', 'textarea', ['rows' => 2]),
                 $f('body', 'Article', 'richtext'),
                 $f('image', 'Cover image', 'image'),

@@ -30,7 +30,7 @@
                         @elseif($type === 'select')
                             <select id="f-{{ $name }}" name="{{ $name }}" class="input"><option value="">—</option>@foreach($f['options'] as $k => $l)<option value="{{ $k }}" @selected((string) $val === (string) $k)>{{ $l }}</option>@endforeach</select>
                         @elseif($type === 'relation')
-                            <select id="f-{{ $name }}" name="{{ $name }}" class="input"><option value="">—</option>@foreach($f['model']::orderBy($f['label'])->pluck($f['label'], 'id') as $id => $l)<option value="{{ $id }}" @selected((string) $val === (string) $id)>{{ $l }}</option>@endforeach</select>
+                            <select id="f-{{ $name }}" name="{{ $name }}" class="input"><option value="">—</option>@foreach($f['model']::orderBy($f['column'] ?? 'name')->pluck($f['column'] ?? 'name', 'id') as $id => $l)<option value="{{ $id }}" @selected((string) $val === (string) $id)>{{ $l }}</option>@endforeach</select>
                         @elseif($type === 'image')
                             @php $raw = $item?->getRawOriginal($name); @endphp
                             <div class="flex flex-wrap items-start gap-4 rounded-lg border border-dashed border-ink-200 p-4">
