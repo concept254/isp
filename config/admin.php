@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Branch;
+use App\Models\Brand;
 use App\Models\Client;
 use App\Models\Faq;
 use App\Models\GalleryItem;
@@ -114,7 +115,9 @@ return [
                 $f('slug', 'Slug', 'text'),
                 $f('product_category_id', 'Category', 'relation', ['model' => ProductCategory::class, 'column' => 'name']),
                 $f('sku', 'SKU', 'text'), $f('brand', 'Brand', 'text'),
-                $f('condition', 'Condition', 'select', ['options' => ['New' => 'New', 'Refurbished' => 'Refurbished', 'Licence' => 'Licence', 'Used' => 'Used']]),
+                $f('condition', 'Condition', 'select', ['options' => ['New' => 'New', 'Refurbished' => 'Refurbished', 'Semi-new' => 'Semi-new', 'Disc Refurbs' => 'Disc Refurbs', 'Licence' => 'Licence', 'Used' => 'Used']]),
+                $f('region', 'Sold from (region)', 'select', ['options' => ['za' => 'South Africa', 'mz' => 'Mozambique']]),
+                $f('currency', 'Price currency', 'select', ['options' => ['ZAR' => 'ZAR (R)', 'MZN' => 'MZN (MT)']]),
                 $f('price', 'Price (leave blank for "Request price")', 'decimal'),
                 $f('sale_price', 'Special / sale price', 'decimal', ['help' => 'Must be lower than price to show as a special.']),
                 $f('stock_qty', 'Stock count', 'number', ['required' => true]),
@@ -125,6 +128,24 @@ return [
             ], $seoFields, [
                 $f('is_featured', 'Featured on home page', 'checkbox'), $f('is_special', 'Include in Specials', 'checkbox'), $f('is_active', 'Active (visible in shop)', 'checkbox', ['default' => true]),
             ]),
+        ],
+        'brands' => [
+            'model' => Brand::class, 'label' => 'Brands', 'singular' => 'Brand', 'icon' => 'fa-solid fa-award', 'group' => 'Shop',
+            'search' => ['name'], 'order' => 'sort',
+            'columns' => [['logo_url', 'Logo', 'image'], ['name', 'Brand'], ['tagline', 'Tagline'], ['is_own', 'Our brand', 'bool'], ['is_active', 'Active', 'bool'], ['sort', 'Order']],
+            'fields' => array_merge([
+                $f('name', 'Brand name', 'text', ['required' => true]),
+                $f('slug', 'Slug', 'text'),
+                $f('tagline', 'Tagline', 'text'),
+                $f('story', 'Brand story', 'richtext'),
+                $f('logo', 'Logo', 'image'),
+                $f('image', 'Banner image', 'image'),
+                $f('sort', 'Order', 'number'),
+            ], [], [
+                $f('is_own', 'This is our own house brand (shown in the menu and on the home page)', 'checkbox'),
+                $f('is_active', 'Active', 'checkbox', ['default' => true]),
+            ]),
+            'slug_from' => 'name',
         ],
         'news-categories' => [
             'model' => NewsCategory::class, 'label' => 'News Categories', 'singular' => 'Category', 'icon' => 'fa-solid fa-tags', 'group' => 'News',

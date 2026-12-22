@@ -91,8 +91,48 @@ class Site
         return 'https://wa.me/'.$n.($text ? '?text='.rawurlencode($text) : '');
     }
 
-    public static function money($amount): string
+    public const SYMBOLS = ['ZAR' => 'R', 'MZN' => 'MT'];
+
+    public static function money($amount, ?string $currency = null): string
     {
-        return self::get('currency', 'R').' '.number_format((float) $amount, 2, '.', ' ');
+        $symbol = $currency ? (self::SYMBOLS[$currency] ?? $currency) : self::get('currency', 'R');
+
+        return $symbol.' '.number_format((float) $amount, 2, '.', ' ');
+    }
+
+    /** Visitor's chosen display currency (null = show each product in its own currency). */
+    public static function displayCurrency(): ?string
+    {
+        $c = session('cur');
+
+        return in_array($c, ['ZAR', 'MZN'], true) ? $c : null;
+    }
+
+    /** Amount converted to the visitor's chosen currency (or unchanged). Returns [formatted, converted?]. */
+    public static function shown($amount, ?string $from): array
+    {
+        $from = $from ?: 'ZAR';
+        $to = self::displayCurrency();
+        $rate = (float) self::get('mzn_per_zar', 3.5);
+        if ($amount === null || ! $to || $to === $from || $rate <= 0) {
+            return [self::money($amount, $from), false];
+        }
+        $v = $from === 'ZAR' ? $amount * $rate : $amount / $rate;
+
+        return ['≈ '.self::money($v, $to), true];
+    }
+
+    /** Indicative converted price shown under a product's own price when the visitor picked the other currency. */
+    public static function approx($amount, ?string $from): ?string
+    {
+        $to = self::displayCurrency();
+        $from = $from ?: 'ZAR';
+        $rate = (float) self::get('mzn_per_zar', 3.5);
+        if ($amount === null || ! $to || $to === $from || $rate <= 0) {
+            return null;
+        }
+        $v = $from === 'ZAR' ? $amount * $rate : $amount / $rate;
+
+        return '≈ '.self::money($v, $to);
     }
 }

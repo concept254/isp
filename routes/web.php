@@ -18,7 +18,10 @@ use App\Http\Controllers\ContentController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\NewsController;
+use App\Http\Controllers\BrandController;
+use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\TrackController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SubscribeController;
@@ -34,6 +37,11 @@ Route::get('/services/{slug}', [ServiceController::class, 'show'])->name('servic
 Route::get('/products', [ProductController::class, 'index'])->name('products');
 Route::get('/specials', [ProductController::class, 'specials'])->name('specials');
 Route::get('/products/{slug}', [ProductController::class, 'show'])->name('products.show');
+Route::get('/brands', [BrandController::class, 'index'])->name('brands');
+Route::get('/brands/{slug}', [BrandController::class, 'show'])->name('brand.show');
+Route::get('/track-order', [TrackController::class, 'show'])->name('track');
+Route::post('/track-order', [TrackController::class, 'lookup'])->middleware('throttle:15,1')->name('track.lookup');
+Route::get('/currency/{code}', [CurrencyController::class, 'set'])->name('currency');
 
 Route::get('/cart', [CartController::class, 'index'])->name('cart');
 Route::get('/cart/mini', [CartController::class, 'mini'])->name('cart.mini');

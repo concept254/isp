@@ -47,7 +47,7 @@ class SearchController extends Controller
             $out[] = ['type' => 'Service', 'title' => $s->title, 'url' => route('services.show', $s->slug), 'icon' => $s->icon ?: 'fa-solid fa-gear'];
         }
         foreach (Product::active()->where(fn ($w) => $w->where('name', 'like', $l)->orWhere('brand', 'like', $l))->take(5)->get() as $p) {
-            $out[] = ['type' => 'Product', 'title' => $p->name, 'url' => route('products.show', $p->slug), 'icon' => 'fa-solid fa-box', 'meta' => $p->current_price !== null ? \App\Support\Site::money($p->current_price) : 'Price on request'];
+            $out[] = ['type' => 'Product', 'title' => $p->name, 'url' => route('products.show', $p->slug), 'icon' => 'fa-solid fa-box', 'meta' => $p->current_price !== null ? \App\Support\Site::money($p->current_price, $p->currency) : 'Price on request'];
         }
         foreach (NewsPost::published()->where('title', 'like', $l)->take(3)->get() as $n) {
             $out[] = ['type' => 'News', 'title' => $n->title, 'url' => route('news.show', $n->slug), 'icon' => 'fa-solid fa-newspaper'];

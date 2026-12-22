@@ -80,10 +80,13 @@ class ContentController extends Controller
 
     public function sitemap()
     {
-        $urls = collect(['/', '/about', '/services', '/products', '/specials', '/news', '/gallery', '/faqs', '/support', '/contact'])
+        $urls = collect(['/', '/about', '/services', '/products', '/specials', '/news', '/gallery', '/faqs', '/support', '/contact', '/brands', '/track-order'])
             ->map(fn ($u) => ['loc' => url($u), 'mod' => now()]);
         foreach (Service::active()->get() as $s) {
             $urls->push(['loc' => route('services.show', $s->slug), 'mod' => $s->updated_at]);
+        }
+        foreach (\App\Models\Brand::active()->get() as $b) {
+            $urls->push(['loc' => route('brand.show', $b->slug), 'mod' => $b->updated_at]);
         }
         foreach (Product::active()->get() as $p) {
             $urls->push(['loc' => route('products.show', $p->slug), 'mod' => $p->updated_at]);

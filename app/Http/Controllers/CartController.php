@@ -30,6 +30,12 @@ class CartController extends Controller
 
             return $request->expectsJson() ? response()->json(['ok' => false, 'message' => $msg], 422) : back()->with('error', $msg);
         }
+        $inCart = Cart::currency();
+        if ($inCart && $inCart !== $product->currency) {
+            $msg = 'Your cart already contains items priced in '.$inCart.'. Please complete that order or clear your cart before adding items priced in '.$product->currency.'.';
+
+            return $request->expectsJson() ? response()->json(['ok' => false, 'message' => $msg], 422) : back()->with('error', $msg);
+        }
         if ($product->stock_qty < 1) {
             $msg = 'Sorry, this item is out of stock. Request a quote and we will advise on availability.';
 

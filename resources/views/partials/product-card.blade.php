@@ -24,8 +24,10 @@
         <div class="mt-3 flex items-end justify-between">
             @if($price !== null)
                 <div>
-                    <div class="font-display text-lg font-semibold text-ink-900">{{ \App\Support\Site::money($price) }}</div>
-                    @if($p->on_sale)<div class="text-xs text-ink-400 line-through">{{ \App\Support\Site::money($p->price) }}</div>@endif
+                    @php [$main, $conv] = \App\Support\Site::shown($price, $p->currency); @endphp
+                    <div class="font-display text-lg font-semibold text-ink-900">{{ $main }}</div>
+                    @if($conv)<div class="text-[11px] text-ink-400">Priced at {{ \App\Support\Site::money($price, $p->currency) }}</div>
+                    @elseif($p->on_sale)<div class="text-xs text-ink-400 line-through">{{ \App\Support\Site::money($p->price, $p->currency) }}</div>@endif
                 </div>
             @else
                 <div class="text-sm font-semibold text-ink-700"><i class="fa-solid fa-tag mr-1 text-gold-600"></i>Price on request</div>

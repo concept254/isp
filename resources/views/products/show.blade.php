@@ -12,7 +12,7 @@
     '@context' => 'https://schema.org', '@type' => 'Product', 'name' => $product->name, 'sku' => $product->sku,
     'brand' => $product->brand ? ['@type' => 'Brand', 'name' => $product->brand] : null,
     'description' => $product->short, 'image' => $product->image_url,
-    'offers' => $price !== null ? ['@type' => 'Offer', 'priceCurrency' => 'ZAR', 'price' => number_format($price, 2, '.', ''), 'availability' => $product->in_stock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', 'url' => url()->current()] : null,
+    'offers' => $price !== null ? ['@type' => 'Offer', 'priceCurrency' => $product->currency, 'price' => number_format($price, 2, '.', ''), 'availability' => $product->in_stock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', 'url' => url()->current()] : null,
 ]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
 </script>
 @endpush
@@ -41,9 +41,11 @@
 
             <div class="mt-5 flex items-end gap-3 border-y border-ink-100 py-5">
                 @if($price !== null)
-                    <div class="font-display text-3xl font-semibold text-ink-900">{{ \App\Support\Site::money($price) }}</div>
-                    @if($product->on_sale)<div class="pb-1 text-sm text-ink-400 line-through">{{ \App\Support\Site::money($product->price) }}</div>@endif
-                    <span class="pb-1 text-xs text-ink-400">incl. VAT where applicable</span>
+                    @php [$main, $conv] = \App\Support\Site::shown($price, $product->currency); @endphp
+                    <div class="font-display text-3xl font-semibold text-ink-900">{{ $main }}</div>
+                    @if($conv)<span class="pb-1 text-sm text-ink-500">Priced at {{ \App\Support\Site::money($price, $product->currency) }}. Checkout is in {{ $product->currency }}.</span>
+                    @elseif($product->on_sale)<div class="pb-1 text-sm text-ink-400 line-through">{{ \App\Support\Site::money($product->price, $product->currency) }}</div>@endif
+                    <span class="pb-1 text-xs text-ink-400">{{ $product->currency === 'ZAR' ? 'incl. VAT where applicable' : 'taxes included, delivery fee extra' }}</span>
                 @else
                     <div class="font-display text-2xl font-semibold text-ink-900"><i class="fa-solid fa-tag mr-1 text-gold-600"></i>Price on request</div>
                 @endif

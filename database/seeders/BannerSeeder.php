@@ -16,6 +16,8 @@ class BannerSeeder extends Seeder
             'services' => ['Services', 'shield'],
             'service'  => ['Single service page (default)', 'shield'],
             'shop'     => ['Shop and categories', 'laptop'],
+            'brands'   => ['Brands and Our Brand', 'chip'],
+            'track'    => ['Track an order', 'truck'],
             'specials' => ['Specials', 'chart'],
             'product'  => ['Single product page (default)', 'chip'],
             'cart'     => ['Cart', 'box'],

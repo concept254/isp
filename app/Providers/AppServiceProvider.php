@@ -38,6 +38,11 @@ class AppServiceProvider extends ServiceProvider
             $view->with('cartCount', Cart::count());
             $view->with('navServices', self::cached('nav.services', fn () => Service::active()->get(['id', 'title', 'slug', 'icon'])));
             $view->with('footerPages', self::cached('nav.pages', fn () => Page::published()->where('show_in_footer', true)->orderBy('sort')->get(['title', 'slug'])));
+            try {
+                $view->with('ownBrand', self::cached('nav.brand', fn () => \App\Models\Brand::active()->where('is_own', true)->limit(1)->get(['name', 'slug', 'tagline']))->first());
+            } catch (\Throwable $e) {
+                $view->with('ownBrand', null);
+            }
             $view->with('navCategories', self::cached('nav.categories', fn () => ProductCategory::active()->get(['id', 'name', 'slug', 'icon'])));
         });
 

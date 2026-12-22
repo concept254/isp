@@ -101,6 +101,15 @@
     </div>
 </section>
 
+{{-- TRUST STRIP --}}
+<section class="border-y border-ink-100 bg-white">
+    <div class="wrap grid gap-4 py-6 sm:grid-cols-2 lg:grid-cols-4">
+        @foreach([['fa-truck-fast','Nationwide delivery','South Africa and Mozambique'],['fa-shield-halved','Warranty & setup','Tested, supported, backed'],['fa-mobile-screen-button','Wallet & card payments','M-Pesa, e-Mola, Mkesh, cards, EFT'],['fa-location-dot','Local shops','Johannesburg and Maputo']] as [$ic,$t,$d])
+            <div class="flex items-center gap-3"><span class="grid h-11 w-11 place-items-center rounded-xl bg-gold-100 text-gold-700"><i class="fa-solid {{ $ic }}"></i></span><div><div class="text-sm font-semibold text-ink-900">{{ $t }}</div><div class="text-xs text-ink-500">{{ $d }}</div></div></div>
+        @endforeach
+    </div>
+</section>
+
 {{-- FEATURED PRODUCTS --}}
 <section class="section">
     <div class="wrap">
@@ -132,6 +141,43 @@
         </div>
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             @foreach($specials as $p)@include('partials.product-card', ['p' => $p])@endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+{{-- OUR BRAND --}}
+@if($brand)
+<section class="bg-ink-900 py-8 text-white">
+    <div class="wrap">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-center">
+            <div class="lg:w-[34%]">
+                <div class="flex items-center gap-3">
+                    <span class="grid h-11 w-11 place-items-center rounded-xl bg-gold-500/15 text-gold-300"><i class="fa-solid fa-award text-lg"></i></span>
+                    <div>
+                        <div class="text-[11px] font-semibold uppercase tracking-[.18em] text-gold-400">Our brand</div>
+                        <h2 class="font-display text-2xl font-semibold !text-white">{{ $brand->name }}</h2>
+                    </div>
+                </div>
+                @if($brand->tagline)<p class="mt-3 text-sm font-medium text-gold-300">{{ $brand->tagline }}</p>@endif
+                <p class="mt-1 text-[13px] leading-relaxed text-ink-300">Assembled and tested in Maputo, with local warranty and support.</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                    <a href="{{ route('brand.show', $brand->slug) }}" class="btn btn-gold btn-sm">Explore {{ $brand->name }} <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                    <a href="{{ \App\Support\Site::whatsapp('Hi ISP Technologies, I would like to know more about '.$brand->name.'.') }}" target="_blank" rel="noopener" class="btn btn-ghost-light btn-sm"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                </div>
+            </div>
+            <div class="-mx-1 flex flex-1 snap-x gap-3 overflow-x-auto px-1 pb-2 lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0">
+                @foreach($brandProducts as $p)
+                    @php $pp = $p->current_price; [$main] = \App\Support\Site::shown($pp, $p->currency); @endphp
+                    <a href="{{ route('products.show', $p->slug) }}" class="group block w-40 shrink-0 snap-start overflow-hidden rounded-xl bg-white/5 ring-1 ring-white/10 transition hover:ring-gold-400 lg:w-auto">
+                        <x-img :src="$p->image_url" :alt="$p->name" class="aspect-square" img-class="transition duration-500 group-hover:scale-105" :fallback="route('art', ['kind' => $p->category?->art_kind ?? 'chip', 'seed' => $p->id])" />
+                        <div class="p-3">
+                            <div class="line-clamp-2 text-[12.5px] font-medium leading-snug text-white">{{ $p->name }}</div>
+                            @if($pp !== null)<div class="mt-1 text-[13px] font-semibold text-gold-300">{{ $main }}</div>@endif
+                        </div>
+                    </a>
+                @endforeach
+            </div>
         </div>
     </div>
 </section>

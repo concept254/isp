@@ -110,6 +110,7 @@ class ResourceController extends Controller
         cache()->forget('nav.services.v2');
         cache()->forget('nav.pages');
         cache()->forget('nav.pages.v2');
+        cache()->forget('nav.brand.v2');
         Site::forget();
     }
 

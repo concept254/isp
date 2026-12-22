@@ -28,7 +28,7 @@
                                 @elseif($type === 'image')
                                     <img src="{{ $val }}" onerror="this.onerror=null;this.src='{{ route('art', ['kind' => 'chip', 'seed' => 1]) }}'" alt="" class="h-10 w-14 rounded-md border border-ink-100 object-cover" loading="lazy">
                                 @elseif($type === 'money')
-                                    {{ $val !== null ? \App\Support\Site::money($val) : '—' }}
+                                    {{ $val !== null ? \App\Support\Site::money($val, data_get($item, 'currency')) : '—' }}
                                 @elseif($type === 'stock')
                                     <span class="badge {{ $val == 0 ? 'badge-red' : ($val <= 5 ? 'badge-amber' : 'badge-green') }}">{{ $val }}</span>
                                 @elseif($type === 'date')

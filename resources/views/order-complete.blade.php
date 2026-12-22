@@ -11,9 +11,9 @@
 
             <div class="mt-6 rounded-xl bg-ink-50 p-4 text-left text-sm">
                 @foreach($order->items as $i)
-                    <div class="flex justify-between gap-3 py-1.5"><span>{{ $i->qty }} × {{ $i->name }}</span><span class="font-medium">{{ \App\Support\Site::money($i->price * $i->qty) }}</span></div>
+                    <div class="flex justify-between gap-3 py-1.5"><span>{{ $i->qty }} × {{ $i->name }}</span><span class="font-medium">{{ \App\Support\Site::money($i->price * $i->qty, $order->currency) }}</span></div>
                 @endforeach
-                <div class="mt-2 flex justify-between border-t border-ink-200 pt-3 font-semibold"><span>Total</span><span>{{ \App\Support\Site::money($order->subtotal) }}</span></div>
+                <div class="mt-2 flex justify-between border-t border-ink-200 pt-3 font-semibold"><span>Total</span><span>{{ \App\Support\Site::money($order->subtotal, $order->currency) }}</span></div>
             </div>
 
             <h2 class="mt-8 text-left text-sm font-semibold">What happens next</h2>

@@ -33,7 +33,7 @@
     <div class="adm-card">
         <div class="adm-card-h">Recent orders<a href="{{ route('admin.orders') }}" class="text-xs font-semibold text-gold-700">All</a></div>
         <table class="adm-table"><tbody>
-            @forelse($recentOrders as $o)<tr><td><a href="{{ route('admin.orders.show', $o) }}" class="font-mono text-xs font-semibold text-gold-700">{{ $o->reference }}</a><div class="text-[11px] text-ink-400">{{ $o->name }}</div></td><td class="text-right">{{ \App\Support\Site::money($o->subtotal) }}</td><td class="text-right">@include('partials.status-badge', ['status' => $o->status])</td></tr>@empty<tr><td class="py-8 text-center text-ink-400">No orders yet</td></tr>@endforelse
+            @forelse($recentOrders as $o)<tr><td><a href="{{ route('admin.orders.show', $o) }}" class="font-mono text-xs font-semibold text-gold-700">{{ $o->reference }}</a><div class="text-[11px] text-ink-400">{{ $o->name }}</div></td><td class="text-right">{{ \App\Support\Site::money($o->subtotal, $o->currency) }}</td><td class="text-right">@include('partials.status-badge', ['status' => $o->status])</td></tr>@empty<tr><td class="py-8 text-center text-ink-400">No orders yet</td></tr>@endforelse
         </tbody></table>
     </div>
     <div class="adm-card">

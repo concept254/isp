@@ -26,6 +26,19 @@
                         <div class="sm:col-span-2"><label class="label" for="address">Street address</label><input id="address" name="address" class="input" value="{{ old('address') }}"></div>
                         <div><label class="label" for="city">City</label><input id="city" name="city" class="input" value="{{ old('city') }}"></div>
                         <div><label class="label" for="country">Country</label><input id="country" name="country" class="input" value="{{ old('country', 'South Africa') }}"></div>
+                        <div class="sm:col-span-2">
+                            <span class="label">How would you like to pay?</span>
+                            <div class="grid gap-2 sm:grid-cols-2">
+                                @foreach(config('shop.payment_methods') as $key => $m)
+                                    @continue(! in_array($cart['currency'], $m['currencies']))
+                                    <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-ink-200 bg-white px-4 py-3 text-sm transition hover:border-gold-400 has-[:checked]:border-gold-500 has-[:checked]:bg-gold-50">
+                                        <input type="radio" name="payment_choice" value="{{ $key }}" class="accent-gold-500" @checked(old('payment_choice', $loop->first ? $key : '') === $key)>
+                                        <i class="{{ $m['icon'] }} w-5 text-gold-600"></i><span class="font-medium text-ink-800">{{ $m['label'] }}</span>
+                                    </label>
+                                @endforeach
+                            </div>
+                            <p class="mt-2 text-xs text-ink-500">Our team confirms your order and sends payment instructions. Nothing is charged online at this stage.</p>
+                        </div>
                         <div class="sm:col-span-2"><label class="label" for="notes">Order notes</label><textarea id="notes" name="notes" class="input" placeholder="Delivery instructions, VAT invoice details, etc.">{{ old('notes') }}</textarea></div>
                     </div>
                 </div>
@@ -45,12 +58,12 @@
                         @foreach($cart['lines'] as $l)
                             <li class="flex items-center gap-3 py-3">
                                 <x-img :src="$l->product->image_url" :alt="$l->product->name" class="h-14 w-16 shrink-0 rounded-lg" />
-                                <div class="min-w-0 flex-1"><div class="line-clamp-2 font-medium text-ink-900">{{ $l->product->name }}</div><div class="text-xs text-ink-400">Qty {{ $l->qty }} × {{ \App\Support\Site::money($l->unit) }}</div></div>
-                                <div class="font-semibold">{{ \App\Support\Site::money($l->total) }}</div>
+                                <div class="min-w-0 flex-1"><div class="line-clamp-2 font-medium text-ink-900">{{ $l->product->name }}</div><div class="text-xs text-ink-400">Qty {{ $l->qty }} × {{ \App\Support\Site::money($l->unit, $cart['currency']) }}</div></div>
+                                <div class="font-semibold">{{ \App\Support\Site::money($l->total, $cart['currency']) }}</div>
                             </li>
                         @endforeach
                     </ul>
-                    <div class="mt-3 flex items-baseline justify-between border-t border-ink-100 pt-4"><span class="font-semibold">Total</span><span class="font-display text-2xl font-semibold">{{ \App\Support\Site::money($cart['subtotal']) }}</span></div>
+                    <div class="mt-3 flex items-baseline justify-between border-t border-ink-100 pt-4"><span class="font-semibold">Total</span><span class="font-display text-2xl font-semibold">{{ \App\Support\Site::money($cart['subtotal'], $cart['currency']) }}</span></div>
                     <p class="mt-1 text-[11px] text-ink-400">Delivery cost is confirmed on your invoice.</p>
                     <button type="submit" class="btn btn-gold btn-lg btn-block mt-5"><i class="fa-solid fa-paper-plane"></i> Place order</button>
                     <p class="mt-3 text-center text-[11px] text-ink-400">By placing your order you agree to our <a href="{{ route('page', 'terms-and-conditions') }}" class="underline">terms</a>.</p>

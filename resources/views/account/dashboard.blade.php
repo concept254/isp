@@ -20,7 +20,7 @@
         <div class="flex items-center justify-between border-b border-ink-100 px-5 py-3.5"><h2 class="text-sm font-semibold">Recent orders</h2><a href="{{ route('account.orders') }}" class="text-xs font-semibold text-gold-700">View all</a></div>
         <ul class="divide-y divide-ink-100">
             @forelse($orders as $o)
-                <li><a href="{{ route('account.orders.show', $o->reference) }}" class="flex items-center justify-between gap-3 px-5 py-3 text-sm hover:bg-ink-50"><span><span class="block font-medium">{{ $o->reference }}</span><span class="text-[11px] text-ink-400">{{ $o->created_at->format('d M Y') }} · {{ \App\Support\Site::money($o->subtotal) }}</span></span>@include('partials.status-badge', ['status' => $o->status])</a></li>
+                <li><a href="{{ route('account.orders.show', $o->reference) }}" class="flex items-center justify-between gap-3 px-5 py-3 text-sm hover:bg-ink-50"><span><span class="block font-medium">{{ $o->reference }}</span><span class="text-[11px] text-ink-400">{{ $o->created_at->format('d M Y') }} · {{ \App\Support\Site::money($o->subtotal, $o->currency) }}</span></span>@include('partials.status-badge', ['status' => $o->status])</a></li>
             @empty<li class="px-5 py-8 text-center text-sm text-ink-400">No orders yet. <a href="{{ route('products') }}" class="font-semibold text-gold-700">Visit the shop</a></li>@endforelse
         </ul>
     </div>

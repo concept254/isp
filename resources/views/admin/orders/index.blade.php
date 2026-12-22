@@ -13,7 +13,7 @@
     <thead><tr><th>Reference</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Payment</th><th>Placed</th><th></th></tr></thead>
     <tbody>
     @forelse($orders as $o)
-        <tr><td><a href="{{ route('admin.orders.show', $o) }}" class="font-mono text-xs font-semibold text-gold-700">{{ $o->reference }}</a></td><td>{{ $o->name }}<div class="text-[11px] text-ink-400">{{ $o->email }}</div></td><td>{{ $o->items_count }}</td><td class="font-medium">{{ \App\Support\Site::money($o->subtotal) }}</td><td>@include('partials.status-badge', ['status' => $o->status])</td><td>@include('partials.status-badge', ['status' => $o->payment_status])</td><td class="text-ink-500">{{ $o->created_at->format('d M Y H:i') }}</td><td class="text-right"><a href="{{ route('admin.orders.show', $o) }}" class="btn btn-outline btn-sm">Open</a></td></tr>
+        <tr><td><a href="{{ route('admin.orders.show', $o) }}" class="font-mono text-xs font-semibold text-gold-700">{{ $o->reference }}</a></td><td>{{ $o->name }}<div class="text-[11px] text-ink-400">{{ $o->email }}</div></td><td>{{ $o->items_count }}</td><td class="font-medium">{{ \App\Support\Site::money($o->subtotal, $o->currency) }}</td><td>@include('partials.status-badge', ['status' => $o->status])</td><td>@include('partials.status-badge', ['status' => $o->payment_status])</td><td class="text-ink-500">{{ $o->created_at->format('d M Y H:i') }}</td><td class="text-right"><a href="{{ route('admin.orders.show', $o) }}" class="btn btn-outline btn-sm">Open</a></td></tr>
     @empty<tr><td colspan="8" class="py-14 text-center text-ink-400">No orders found</td></tr>@endforelse
     </tbody></table></div></div>
 {{ $orders->links() }}

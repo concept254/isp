@@ -25,10 +25,10 @@
                                     <div class="min-w-0 flex-1">
                                         <a href="{{ route('products.show', $l->product->slug) }}" class="line-clamp-2 text-sm font-semibold text-ink-900 hover:text-gold-700">{{ $l->product->name }}</a>
                                         <div class="mt-0.5 text-xs text-ink-400">SKU {{ $l->product->sku }} · {{ $l->product->condition }}</div>
-                                        <div class="mt-1 text-sm text-ink-600">{{ \App\Support\Site::money($l->unit) }} each</div>
+                                        <div class="mt-1 text-sm text-ink-600">{{ \App\Support\Site::money($l->unit, $cart['currency']) }} each</div>
                                     </div>
                                     <input type="number" name="qty[{{ $l->product->id }}]" min="0" max="{{ min(99, max(1, $l->product->stock_qty)) }}" value="{{ $l->qty }}" class="input !w-20 text-center" aria-label="Quantity">
-                                    <div class="w-28 text-right font-display text-[15px] font-semibold">{{ \App\Support\Site::money($l->total) }}</div>
+                                    <div class="w-28 text-right font-display text-[15px] font-semibold">{{ \App\Support\Site::money($l->total, $cart['currency']) }}</div>
                                     <button type="submit" form="remove-{{ $l->product->id }}" class="text-ink-300 transition hover:text-rose-500" aria-label="Remove"><i class="fa-solid fa-trash-can"></i></button>
                                 </div>
                             @endforeach
@@ -48,10 +48,10 @@
                         <h2 class="text-base font-semibold">Order summary</h2>
                         <dl class="mt-4 space-y-2 text-sm">
                             <div class="flex justify-between"><dt class="text-ink-500">Items</dt><dd>{{ $cart['count'] }}</dd></div>
-                            <div class="flex justify-between"><dt class="text-ink-500">Subtotal</dt><dd class="font-medium">{{ \App\Support\Site::money($cart['subtotal']) }}</dd></div>
+                            <div class="flex justify-between"><dt class="text-ink-500">Subtotal</dt><dd class="font-medium">{{ \App\Support\Site::money($cart['subtotal'], $cart['currency']) }}</dd></div>
                             <div class="flex justify-between"><dt class="text-ink-500">Delivery</dt><dd class="text-ink-500">Quoted on invoice</dd></div>
                         </dl>
-                        <div class="mt-4 flex items-baseline justify-between border-t border-ink-100 pt-4"><span class="font-semibold">Total</span><span class="font-display text-2xl font-semibold">{{ \App\Support\Site::money($cart['subtotal']) }}</span></div>
+                        <div class="mt-4 flex items-baseline justify-between border-t border-ink-100 pt-4"><span class="font-semibold">Total</span><span class="font-display text-2xl font-semibold">{{ \App\Support\Site::money($cart['subtotal'], $cart['currency']) }}</span></div>
                         <a href="{{ route('checkout') }}" class="btn btn-gold btn-lg btn-block mt-5">Checkout <i class="fa-solid fa-arrow-right text-xs"></i></a>
                         <p class="mt-3 text-center text-[11px] text-ink-400"><i class="fa-solid fa-lock mr-1"></i>No payment is taken online. We send an invoice and banking details.</p>
                         <a href="{{ \App\Support\Site::whatsapp('Hi ISP Technologies, I have items in my cart and would like some help ordering.') }}" target="_blank" rel="noopener" class="btn btn-wa btn-block mt-3"><i class="fa-brands fa-whatsapp"></i> Order via WhatsApp</a>

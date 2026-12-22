@@ -41,6 +41,14 @@ class Cart
         session()->forget(self::KEY);
     }
 
+    /** Currency of the items already in the cart (null when empty). */
+    public static function currency(): ?string
+    {
+        $ids = array_keys(self::raw());
+
+        return $ids ? Product::whereIn('id', $ids)->value('currency') : null;
+    }
+
     public static function count(): int
     {
         return array_sum(self::raw());
@@ -68,6 +76,6 @@ class Cart
             $lines->push((object) ['product' => $p, 'qty' => $qty, 'unit' => $unit, 'total' => $unit === null ? null : $unit * $qty]);
         }
 
-        return ['lines' => $lines, 'subtotal' => $subtotal, 'has_quote' => $hasQuote, 'count' => $lines->sum('qty')];
+        return ['lines' => $lines, 'subtotal' => $subtotal, 'has_quote' => $hasQuote, 'count' => $lines->sum('qty'), 'currency' => $lines->first()?->product->currency ?? 'ZAR'];
     }
 }

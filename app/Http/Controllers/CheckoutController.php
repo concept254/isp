@@ -47,6 +47,7 @@ class CheckoutController extends Controller
             'city' => 'nullable|string|max:120',
             'country' => 'nullable|string|max:120',
             'notes' => 'nullable|string|max:2000',
+            'payment_choice' => ['nullable', 'string', 'in:'.implode(',', array_keys(config('shop.payment_methods', [])))],
             'website' => 'prohibited', // honeypot
         ]);
 
@@ -57,6 +58,7 @@ class CheckoutController extends Controller
                 'reference' => 'ISP-'.now()->format('ymd').'-'.strtoupper(Str::random(4)),
                 'user_id' => auth()->id(),
                 'subtotal' => $cart['subtotal'],
+                'currency' => $cart['currency'],
                 'has_quote_items' => $cart['has_quote'],
                 'payment_method' => $this->gateway()->key(),
             ]);

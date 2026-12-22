@@ -64,6 +64,12 @@
                 <span class="hidden lg:inline"><i class="fa-regular fa-clock mr-1.5 text-gold-500"></i>{{ $site['hours'] }}</span>
             </div>
             <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1" title="Show all prices in one currency (indicative conversion)">
+                    <i class="fa-solid fa-coins mr-1 text-gold-500"></i>
+                    @foreach(['AUTO' => 'Local', 'ZAR' => 'ZAR', 'MZN' => 'MZN'] as $code => $lab)
+                        <a href="{{ route('currency', $code) }}" data-no-spin class="rounded px-1.5 py-0.5 font-semibold {{ (\App\Support\Site::displayCurrency() ?? 'AUTO') === $code ? 'bg-gold-500 text-ink-900' : 'hover:text-gold-300' }}">{{ $lab }}</a>
+                    @endforeach
+                </span>
                 <a href="{{ \App\Support\Site::whatsapp('Hi ISP Technologies, I need some help.') }}" target="_blank" rel="noopener" class="hover:text-[#25d366]"><i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp us</a>
                 @auth
                     <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('account.dashboard') }}" class="hover:text-gold-300"><i class="fa-solid fa-user mr-1"></i>{{ auth()->user()->isAdmin() ? 'Admin' : 'My account' }}</a>
@@ -104,10 +110,9 @@
                         <a href="{{ route('products') }}" class="!text-gold-700 font-semibold"><i class="fa-solid fa-arrow-right"></i>All products</a>
                     </div>
                 </div>
+                <a href="{{ $ownBrand ? route('brand.show', $ownBrand->slug) : route('brands') }}" class="nav-link {{ $nav('brands', 'brand.show') }}">Our Brand</a>
                 <a href="{{ route('specials') }}" class="nav-link {{ $nav('specials') }} !text-gold-700"><i class="fa-solid fa-fire text-gold-500"></i> Specials</a>
                 <a href="{{ route('news') }}" class="nav-link {{ $nav('news*') }}">Tech News</a>
-                <a href="{{ route('gallery') }}" class="nav-link {{ $nav('gallery') }}">Gallery</a>
-                <a href="{{ route('faqs') }}" class="nav-link {{ $nav('faqs') }}">FAQs</a>
                 <a href="{{ route('support') }}" class="nav-link {{ $nav('support') }}">Support</a>
                 <a href="{{ route('contact') }}" class="nav-link {{ $nav('contact') }}">Contact</a>
             </nav>
@@ -176,10 +181,9 @@
                             <a href="{{ route('products') }}" class="block px-3 py-2 font-semibold text-gold-400">All products →</a>
                         </div>
                     </div>
+                    <a href="{{ $ownBrand ? route('brand.show', $ownBrand->slug) : route('brands') }}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/5"><i class="fa-solid fa-award w-5 text-gold-500"></i>Our Brand</a>
                     <a href="{{ route('specials') }}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/5"><i class="fa-solid fa-fire w-5 text-gold-500"></i>Specials</a>
                     <a href="{{ route('news') }}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/5"><i class="fa-solid fa-newspaper w-5 text-gold-500"></i>Tech news</a>
-                    <a href="{{ route('gallery') }}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/5"><i class="fa-solid fa-images w-5 text-gold-500"></i>Gallery</a>
-                    <a href="{{ route('faqs') }}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/5"><i class="fa-solid fa-circle-question w-5 text-gold-500"></i>FAQs</a>
                     <a href="{{ route('support') }}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/5"><i class="fa-solid fa-headset w-5 text-gold-500"></i>Support</a>
                     <a href="{{ route('contact') }}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/5"><i class="fa-solid fa-location-dot w-5 text-gold-500"></i>Contact</a>
                 </nav>
@@ -227,7 +231,7 @@
                 <div class="lg:col-span-2">
                     <h4 class="mb-4 text-xs font-semibold uppercase tracking-[.18em] text-gold-400">Quick links</h4>
                     <ul class="space-y-2.5 text-[13px]">
-                        @foreach([['home','Home'],['about','About us'],['services','Services'],['products','Shop'],['specials','Specials'],['news','Tech news'],['gallery','Gallery'],['faqs','FAQs'],['support','Support'],['contact','Contact']] as [$r,$l])
+                        @foreach([['home','Home'],['about','About us'],['services','Services'],['products','Shop'],['brands','Our Brand'],['specials','Specials'],['track','Track order'],['news','Tech news'],['gallery','Gallery'],['faqs','FAQs'],['support','Support'],['contact','Contact']] as [$r,$l])
                             <li><a href="{{ route($r) }}" class="text-ink-300 transition hover:translate-x-1 hover:text-gold-300 inline-block">{{ $l }}</a></li>
                         @endforeach
                     </ul>

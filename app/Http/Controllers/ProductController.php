@@ -21,6 +21,10 @@ class ProductController extends Controller
                 $w->where('name', 'like', "%$q%")->orWhere('brand', 'like', "%$q%")->orWhere('sku', 'like', "%$q%")->orWhere('short', 'like', "%$q%");
             });
         }
+        $region = in_array($request->query('region'), ['za', 'mz'], true) ? $request->query('region') : null;
+        if ($region) {
+            $query->where('region', $region);
+        }
         $category = null;
         if ($slug = $request->query('category')) {
             $category = ProductCategory::where('slug', $slug)->first();

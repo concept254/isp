@@ -55,14 +55,25 @@
                     </div>
 
                     <div>
-                        <h3 class="mb-3 text-xs font-semibold uppercase tracking-[.15em] text-ink-900">Price (ZAR)</h3>
+                        <h3 class="mb-3 text-xs font-semibold uppercase tracking-[.15em] text-ink-900">Region</h3>
+                        <div class="flex flex-wrap gap-1.5">
+                            @foreach([[null, 'All'], ['za', 'South Africa'], ['mz', 'Mozambique']] as [$rv, $rl])
+                                <a href="{{ route($route, array_merge($f->except(['region', 'min', 'max', 'page']), $rv ? ['region' => $rv] : [])) }}" class="tag {{ ($f->query('region') ?: null) === $rv ? '!bg-ink-900 !text-gold-300' : 'hover:text-gold-700' }}">{{ $rl }}</a>
+                            @endforeach
+                        </div>
+                        @if($f->query('region'))<input type="hidden" name="region" value="{{ $f->query('region') }}">@endif
+                    </div>
+
+                    @php $mz = $f->query('region') === 'mz'; @endphp
+                    <div>
+                        <h3 class="mb-3 text-xs font-semibold uppercase tracking-[.15em] text-ink-900">Price ({{ $mz ? 'MZN' : 'ZAR' }})</h3>
                         <div class="flex items-center gap-2">
                             <input type="number" name="min" min="0" value="{{ $f->query('min') }}" placeholder="Min" class="input !py-2 text-[13px]">
                             <span class="text-ink-300">–</span>
                             <input type="number" name="max" min="0" value="{{ $f->query('max') }}" placeholder="{{ number_format($priceMax) }}" class="input !py-2 text-[13px]">
                         </div>
                         <div class="mt-2 flex flex-wrap gap-1.5">
-                            @foreach([[0, 2000, 'Under R2k'], [2000, 5000, 'R2k – R5k'], [5000, 10000, 'R5k – R10k'], [10000, '', 'R10k+']] as [$a, $b, $l])
+                            @foreach(($mz ? [[0, 5000, 'Under MT 5k'], [5000, 15000, 'MT 5k – 15k'], [15000, 40000, 'MT 15k – 40k'], [40000, '', 'MT 40k+']] : [[0, 2000, 'Under R2k'], [2000, 5000, 'R2k – R5k'], [5000, 10000, 'R5k – R10k'], [10000, '', 'R10k+']]) as [$a, $b, $l])
                                 <a href="{{ route($route, array_merge($f->except(['min', 'max', 'page']), ['min' => $a ?: null, 'max' => $b ?: null])) }}" class="tag hover:text-gold-700">{{ $l }}</a>
                             @endforeach
                         </div>

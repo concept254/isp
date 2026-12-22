@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Brand;
 use App\Models\Client;
 use App\Models\Faq;
 use App\Models\NewsPost;
@@ -16,7 +17,11 @@ class HomeController extends Controller
     {
         $this->seo('ISP Technologies SA | IT Asset Management, Data Erasure & Refurbished Tech', 'Forward thinking IT asset management in South Africa: secure data erasure, decommissioning, remarketing, nationwide collections and a store of quality refurbished technology.');
 
+        $brand = Brand::active()->where('is_own', true)->first();
+
         return view('home', [
+            'brand' => $brand,
+            'brandProducts' => $brand ? Product::active()->with('category')->where('brand', $brand->name)->orderByDesc('is_featured')->take(4)->get() : collect(),
             'slides' => Slide::where('type', 'home')->active()->get()->map(fn ($s) => [
                 'badge' => $s->badge, 'title' => $s->title, 'subtitle' => $s->subtitle, 'icon' => $s->icon,
                 'image' => $s->image_url,

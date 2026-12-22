@@ -24,7 +24,8 @@ class SettingController extends Controller
             'youtube' => ['YouTube URL', 'text'], 'linkedin' => ['LinkedIn URL', 'text'],
         ],
         'Shop & accounts' => [
-            'currency' => ['Currency symbol', 'text'],
+            'currency' => ['Default currency symbol', 'text'],
+            'mzn_per_zar' => ['Indicative exchange rate: how many MZN (meticais) for 1 ZAR (rand). Used only for the converted price shown under products', 'text'],
             'require_admin_approval' => ['New client accounts need admin activation after email verification (1 = yes, 0 = no)', 'text'],
         ],
     ];
